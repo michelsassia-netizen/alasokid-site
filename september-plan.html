@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d1b2a">
+<title>Road to September · Landsec AI Team</title>
+<style>
+  :root{--navy:#0d1b2a;--navy2:#16304a;--steel:#22557a;--paper:#f4f2ec;--white:#fff;--line:#ddd7ca;--line2:#ebe6db;--red:#c1272d;--green:#1b7a4b;--gold:#c9a227;--text:#26333f;--muted:#6d7885;--ink:#182430;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--paper);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.55;}
+  body{max-width:860px;margin:0 auto;padding-bottom:70px;}
+  header{background:linear-gradient(135deg,var(--navy),var(--steel));color:#fff;padding:26px 22px 20px;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:50;}
+  .kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  h1{font-size:23px;font-weight:800;margin-top:4px;letter-spacing:-.3px;}
+  .sub{font-size:13px;color:#c0ccd8;margin-top:5px;max-width:600px;}
+  .flag{height:3px;background:linear-gradient(90deg,var(--navy) 0 50%,var(--red) 50% 100%);margin-top:12px;border-radius:2px;}
+  .goal{background:var(--navy2);color:#eaf1f7;margin:0;padding:14px 22px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .goal b{color:var(--gold);}
+  .prog-wrap{padding:16px 22px 6px;}
+  .prog-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px;}
+  .prog-row b{color:var(--navy);}
+  .bar{background:var(--line);border-radius:4px;height:7px;overflow:hidden;}
+  .fill{background:linear-gradient(90deg,var(--green),var(--gold));height:100%;width:0;transition:.4s;}
+  .wrap{padding:8px 16px;}
+  .month{margin-bottom:10px;}
+  .month-head{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--steel);border-radius:10px;padding:14px 16px;margin:14px 0 6px;}
+  .month-title{font-size:16px;font-weight:800;color:var(--navy);}
+  .month-focus{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .block{background:var(--white);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;}
+  .block-head{padding:12px 15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+  .block-head:hover{background:var(--line2);}
+  .block-wk{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--steel);}
+  .block-name{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px;}
+  .mini{font-size:11px;color:var(--muted);margin-top:3px;}
+  .chev{color:var(--muted);font-size:12px;transition:.2s;flex-shrink:0;}
+  .chev.open{transform:rotate(180deg);}
+  .tasks{padding:2px 15px 10px;display:none;}
+  .tasks.open{display:block;}
+  .task{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-top:1px solid var(--line2);cursor:pointer;}
+  .task:first-child{border-top:none;}
+  .box{width:20px;height:20px;border:2px solid var(--line);border-radius:6px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.15s;}
+  .box.on{background:var(--green);border-color:var(--green);color:#fff;font-size:12px;}
+  .task-txt{font-size:13.5px;color:var(--text);transition:.15s;}
+  .task.done .task-txt{color:var(--muted);text-decoration:line-through;}
+  .tag{display:inline-block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;}
+  .tag.build{background:#e7f3ec;color:var(--green);} .tag.cert{background:#eef2f8;color:var(--steel);} .tag.people{background:#fbf2e0;color:#8a6d1a;} .tag.show{background:#fbe9ea;color:var(--red);}
+  .pillars{padding:16px;}
+  .pillar{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;border-top:3px solid var(--gold);}
+  .pillar h3{font-size:13px;color:var(--navy);margin-bottom:5px;}
+  .pillar p{font-size:12.5px;color:var(--muted);}
+  .foot{text-align:center;font-size:11px;color:var(--muted);padding:20px;}
+  .reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:6px 12px;font-size:11px;font-family:inherit;cursor:pointer;}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">MYO → Landsec AI Team</div>
+  <h1>Road to September</h1>
+  <div class="sub">Not "learn everything." Build proof, get certified in the exact skill, and make sure the team sees it before staffing.</div>
+  <div class="flag"></div>
+</header>
+<div class="goal">🎯 <b>The goal:</b> By early September, be the obvious choice — one Copilot agent deployed at MYO with measured impact, AB-900 + AB-731 done, and Verny's team already associating your name with AI implementation.</div>
+<div class="prog-wrap">
+  <div class="prog-row"><span>Overall progress</span><b id="pct">0%</b></div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+</div>
+<div class="wrap" id="content"></div>
+<div class="pillars">
+  <div class="pillar"><h3>Your real edge</h3><p>Most technical people can build but can't drive adoption. You're a trilingual teacher who already builds. Lean into enablement.</p></div>
+  <div class="pillar"><h3>The rule for these 8 weeks</h3><p>One deployed, imperfect-but-real agent beats five certificates and nothing shipped. Weight your time toward building and showing.</p></div>
+</div>
+<div style="text-align:center;padding:0 16px 10px;"><button class="reset" onclick="resetAll()">Reset progress</button></div>
+<div class="foot">Saved on this device · Ou kapab. 🇭🇹</div>
+<script>
+const PLAN=[
+  {month:"Mid–Late July",focus:"AB-900 + get the licence moving + start building free",blocks:[
+    {wk:"Week of Jul 14",name:"Licence + ESI + AB-900 start",mini:"Get the doors open, begin the core cert",tasks:[{t:"Send Behrat the Copilot Premium licence request email",tag:"people"},{t:"Log into ESI portal with Landsec email — find AB-900 learning path + labs",tag:"cert"},{t:"Start AB-900: Get Started with Copilot + Craft Effective Prompts modules",tag:"cert"},{t:"Draft the MYO agent FAQ doc — the content that grounds the agent",tag:"build"}]},
+    {wk:"Week of Jul 21",name:"AB-900 deep dive + build agent logic free",tasks:[{t:"AB-900: admin, identity, data protection, governance modules",tag:"cert"},{t:"Build the MYO agent's logic + persona in Claude (prove the design free)",tag:"build"},{t:"Start Copilot Studio free trial — touch the real interface",tag:"build"},{t:"Do the ESI hands-on agent labs",tag:"build"}]},
+    {wk:"Week of Jul 28",name:"AB-900 exam + FAQ finalised",tasks:[{t:"AB-900 practice assessment — review every weak area",tag:"cert"},{t:"Book + sit AB-900",tag:"cert"},{t:"Finish + get sign-off on the FAQ / source docs for the agent",tag:"build"},{t:"Follow up with Behrat if licence not yet through",tag:"people"}]},
+  ]},
+  {month:"August",focus:"Deploy the real agent + AB-731 + deepen automation",blocks:[
+    {wk:"Week of Aug 4",name:"Licence live → build the real agent",tasks:[{t:"Confirm licence assigned + whether Copilot Studio is included",tag:"people"},{t:"Turn Copilot on in Teams + Outlook — log first baselines",tag:"show"},{t:"Build MYO knowledge agent in Copilot Studio",tag:"build"},{t:"Start AB-731 study guide + service-to-scenario cheat sheet",tag:"cert"}]},
+    {wk:"Week of Aug 11",name:"Test, deploy, measure",tasks:[{t:"Test agent with real questions the team gets",tag:"build"},{t:"Deploy agent to the team (Teams / Copilot panel)",tag:"show"},{t:"Log daily impact in the Impact Log tool",tag:"show"},{t:"AB-731: business value + adoption domains",tag:"cert"}]},
+    {wk:"Week of Aug 18",name:"Power Automate + adoption story",tasks:[{t:"Deepen Power Automate + AI Builder — automate one real MYO process",tag:"build"},{t:"Gather feedback from agent users — capture a testimonial",tag:"show"},{t:"AB-731: Azure AI / Foundry services (the high-fail area)",tag:"cert"},{t:"Book AB-731 exam",tag:"cert"}]},
+    {wk:"Week of Aug 25",name:"AB-731 exam + write it up",tasks:[{t:"Final AB-731 revision — sit the exam",tag:"cert"},{t:"Write the one-page case study: problem → built → result → scales",tag:"show"},{t:"Measure agent impact — time saved, queries handled, hours freed",tag:"show"}]},
+  ]},
+  {month:"Early September",focus:"Make them see it — position for the rollout",blocks:[
+    {wk:"Week of Sep 1",name:"Put it in front of the team",tasks:[{t:"Share the case study + live agent with Verny",tag:"people"},{t:"Ask Verny about joining the AI implementation team",tag:"people"},{t:"Write the 'how this scales to other teams' one-pager",tag:"show"},{t:"Update CV, LinkedIn, email signature with AB-900 + AB-731 + the build",tag:"show"}]},
+    {wk:"Week of Sep 8",name:"Convert momentum into the role",tasks:[{t:"Offer to pilot the agent pattern with one other team",tag:"show"},{t:"Reconnect with Behrat + Declan",tag:"people"},{t:"Have the 'why me for this team' story ready",tag:"people"}]},
+  ]},
+];
+const KEY='landsec_sept_plan_v1';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{done={}}
+let openState={};
+function keyFor(m,b,i){return m+'|'+b+'|'+i;}
+function render(){const c=document.getElementById('content');let html='';PLAN.forEach((mo,mi)=>{html+=`<div class="month"><div class="month-head"><div class="month-title">${mo.month}</div><div class="month-focus">${mo.focus}</div></div>`;mo.blocks.forEach((bl,bi)=>{const bkey=mi+'-'+bi;const isOpen=openState[bkey];const total=bl.tasks.length;const nd=bl.tasks.filter((t,ti)=>done[keyFor(mi,bi,ti)]).length;html+=`<div class="block"><div class="block-head" onclick="toggle('${bkey}')"><div><div class="block-wk">${bl.wk}</div><div class="block-name">${bl.name}</div><div class="mini">${nd}/${total} done</div></div><span class="chev ${isOpen?'open':''}">&#9660;</span></div><div class="tasks ${isOpen?'open':''}">`;
+bl.tasks.forEach((t,ti)=>{const k=keyFor(mi,bi,ti);const on=done[k];html+=`<div class="task ${on?'done':''}" onclick="tog('${k}')"><div class="box ${on?'on':''}">${on?'✓':''}</div><div class="task-txt">${t.t}<span class="tag ${t.tag}">${t.tag}</span></div></div>`;});
+html+=`</div></div>`;});html+=`</div>`;});c.innerHTML=html;updateProg();}
+function toggle(k){openState[k]=!openState[k];render();}
+function tog(k){done[k]=!done[k];localStorage.setItem(KEY,JSON.stringify(done));render();}
+function updateProg(){let total=0,nd=0;PLAN.forEach((mo,mi)=>mo.blocks.forEach((bl,bi)=>bl.tasks.forEach((t,ti)=>{total++;if(done[keyFor(mi,bi,ti)])nd++;})));const pct=total?Math.round(nd/total*100):0;document.getElementById('pct').textContent=pct+'%';document.getElementById('fill').style.width=pct+'%';}
+function resetAll(){if(confirm('Reset all progress?')){done={};localStorage.setItem(KEY,JSON.stringify(done));render();}}
+openState['0-0']=true;
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Road to September">
+<meta name="theme-color" content="#0d1b2a">
+<title>Road to September · AI Consultant</title>
+<style>
+  :root{--navy:#0d1b2a;--navy2:#16304a;--steel:#22557a;--paper:#f4f2ec;--white:#fff;--line:#ddd7ca;--line2:#ebe6db;--red:#c1272d;--green:#1b7a4b;--gold:#c9a227;--text:#26333f;--muted:#6d7885;--ink:#182430;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--paper);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.55;}
+  body{max-width:860px;margin:0 auto;padding-bottom:70px;}
+  header{background:linear-gradient(135deg,var(--navy),var(--steel));color:#fff;padding:26px 22px 18px;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:50;}
+  .kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  h1{font-size:23px;font-weight:800;margin-top:4px;letter-spacing:-.3px;}
+  .sub{font-size:13px;color:#c0ccd8;margin-top:5px;max-width:640px;}
+  .flag{height:3px;background:linear-gradient(90deg,var(--navy) 0 50%,var(--red) 50% 100%);margin-top:12px;border-radius:2px;}
+  .goal{background:var(--navy2);color:#eaf1f7;padding:13px 22px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.08);}
+  .goal b{color:var(--gold);}
+  .prog-wrap{padding:16px 22px 6px;}
+  .prog-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px;}
+  .prog-row b{color:var(--navy);}
+  .bar{background:var(--line);border-radius:4px;height:7px;overflow:hidden;}
+  .fill{background:linear-gradient(90deg,var(--green),var(--gold));height:100%;width:0;transition:.4s;}
+  .wrap{padding:8px 16px;}
+  .month-head{background:var(--white);border:1px solid var(--line);border-left:5px solid var(--steel);border-radius:10px;padding:13px 16px;margin:14px 0 6px;}
+  .month-title{font-size:16px;font-weight:800;color:var(--navy);}
+  .month-focus{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .block{background:var(--white);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;}
+  .block-head{padding:12px 15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+  .block-head:hover{background:var(--line2);}
+  .block-name{font-size:14.5px;font-weight:700;color:var(--ink);}
+  .mini{font-size:11px;color:var(--muted);margin-top:3px;}
+  .chev{color:var(--muted);font-size:12px;transition:.2s;flex-shrink:0;}
+  .chev.open{transform:rotate(180deg);}
+  .tasks{padding:2px 15px 10px;display:none;}
+  .tasks.open{display:block;}
+  .task{display:flex;align-items:flex-start;gap:11px;padding:9px 0;border-top:1px solid var(--line2);cursor:pointer;}
+  .task:first-child{border-top:none;}
+  .box{width:20px;height:20px;border:2px solid var(--line);border-radius:6px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.15s;}
+  .box.on{background:var(--green);border-color:var(--green);color:#fff;font-size:12px;}
+  .task-txt{font-size:13.5px;color:var(--text);transition:.15s;}
+  .task.done .task-txt{color:var(--muted);text-decoration:line-through;}
+  .tag{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:1px 6px;border-radius:3px;margin-left:6px;vertical-align:middle;}
+  .tag.build{background:#e7f3ec;color:var(--green);} .tag.cert{background:#eef2f8;color:var(--steel);} .tag.show{background:#fbe9ea;color:var(--red);} .tag.people{background:#fbf2e0;color:#8a6d1a;} .tag.myo{background:#ece7f5;color:#5b3a9a;}
+  .verny{margin:16px;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:16px 18px;}
+  .verny h3{font-size:14px;color:var(--navy);margin-bottom:8px;}
+  .verny p{font-size:12.5px;color:var(--text);margin-bottom:8px;}
+  .verny b{color:var(--ink);}
+  .pillar{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:0 16px 10px;border-top:3px solid var(--gold);}
+  .pillar h3{font-size:13px;color:var(--navy);margin-bottom:5px;}
+  .pillar p{font-size:12.5px;color:var(--muted);}
+  .foot{text-align:center;font-size:11px;color:var(--muted);padding:20px;}
+  .reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:6px 12px;font-size:11px;font-family:inherit;cursor:pointer;}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">MYO / Landsec · AI Consultant</div>
+  <h1>Road to September</h1>
+  <div class="sub">By September: operating as an AI consultant, and the proven AI pilot at MYO. Ship proof, finish the strategy cert, make the work visible.</div>
+  <div class="flag"></div>
+</header>
+<div class="goal">🎯 <b>The target:</b> AB-731 done · one flagship RAG build shipped with a case study · MYO Copilot adoption measured · Verny's team sees the proof · CVs + LinkedIn live.</div>
+<div class="prog-wrap">
+  <div class="prog-row"><span>Overall progress</span><b id="pct">0%</b></div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+</div>
+<div class="wrap" id="content"></div>
+<div class="verny">
+  <h3>🤝 How you realistically help Verny deploy AI at MYO/Landsec</h3>
+  <p><b>Your lane isn't the architecture — it's the adoption and the proof.</b></p>
+  <p><b>1. Be the MYO pilot case.</b> Run Copilot well, capture real adoption + time-saved data.</p>
+  <p><b>2. Build the local proof.</b> When Studio access opens, build the MYO knowledge agent.</p>
+  <p><b>3. Write the playbook.</b> Package "how we adopted AI at MYO" as a short, repeatable guide.</p>
+  <p><b>4. Help people adopt.</b> Offer to run a short Copilot intro for colleagues.</p>
+</div>
+<div class="pillar"><h3>The rule for these weeks</h3><p>You're past needing more knowledge — the constraint is visible, shipped proof. Weight your time toward building and showing, not collecting.</p></div>
+<div style="text-align:center;padding:0 16px 10px;"><button class="reset" onclick="resetAll()">Reset progress</button></div>
+<div class="foot">Saved on this device · Ou kapab. 🇭🇹</div>
+<script>
+const PLAN=[
+  {month:"Now → Late August · Ship + Certify",focus:"Flagship build, AB-731, MYO adoption evidence",blocks:[
+    {name:"This week · Momentum",mini:"Lock the foundations",tasks:[{t:"Send the AB-900 / catch-up email to Verny",tag:"people"},{t:"Log Copilot wins daily in the Impact Log",tag:"show"},{t:"Send CV to Chris (recruiter)",tag:"people"},{t:"Update LinkedIn: headline, About, add AB-900 + Claude certs",tag:"show"},{t:"Start AB-731 on the ESI portal",tag:"cert"}]},
+    {name:"Flagship build · RAG upgrade",mini:"The single most impressive proof",tasks:[{t:"Pick the flagship: upgrade Lekòl AI (or Grann) to true RAG",tag:"build"},{t:"Build the knowledge base from sources you own",tag:"build"},{t:"Extract knowledge out of the prompt into a structured file",tag:"build"},{t:"Add embeddings + retrieval to the Cloudflare Worker",tag:"build"},{t:"Test, deploy live, confirm it retrieves the right content",tag:"build"}]},
+    {name:"AB-731 · Strategy cert",mini:"The consultant-mindset credential",tasks:[{t:"AB-731: business value of generative AI",tag:"cert"},{t:"AB-731: build the Azure AI / Foundry service-to-scenario cheat sheet",tag:"cert"},{t:"AB-731: implementation & adoption module",tag:"cert"},{t:"Practice assessment, then book + sit AB-731",tag:"cert"}]},
+    {name:"MYO adoption · Prove the licence",mini:"Your value to the rollout",tasks:[{t:"Capture baselines for routine tasks (before Copilot changes them)",tag:"myo"},{t:"Use Copilot daily in Teams, Outlook, Excel — log time saved",tag:"myo"},{t:"Use Copilot Chat grounded on MYO docs",tag:"myo"},{t:"Draft the MYO agent FAQ doc",tag:"myo"}]},
+  ]},
+  {month:"Late August · Package + Show",focus:"Turn work into proof others can see",blocks:[
+    {name:"Case studies · Make it undeniable",mini:"This is what proves you",tasks:[{t:"Write a 1-page case study for the flagship RAG build",tag:"show"},{t:"Write a 1-page case study for an MYO automation",tag:"show"},{t:"Write the 'How we adopted AI at MYO' playbook",tag:"show"},{t:"Post on LinkedIn about the flagship build",tag:"show"}]},
+    {name:"Consultant setup",mini:"Be ready to operate",tasks:[{t:"Finalise both CVs + tailor per role type",tag:"show"},{t:"Set up saved job searches",tag:"show"},{t:"Make the KreyolAIHub consulting page a clear offer",tag:"build"},{t:"Prepare your 'why me' story",tag:"people"}]},
+  ]},
+  {month:"Early September · Arrive",focus:"Convert proof into the role + consultant status",blocks:[
+    {name:"The Verny catch-up",mini:"Show, connect, ask",tasks:[{t:"Demo the impact app + flagship build to Verny",tag:"people"},{t:"Share the MYO adoption playbook",tag:"people"},{t:"Ask directly to be involved in the AI implementation work",tag:"people"},{t:"Offer to pilot the agent pattern / run a Copilot intro",tag:"myo"}]},
+    {name:"AI consultant · Live",mini:"You're operating now",tasks:[{t:"AB-731 certified · flagship shipped · case studies ready",tag:"cert"},{t:"LinkedIn + CVs reflect full positioning; apply to strongest-fit roles",tag:"show"},{t:"KreyolAIHub consulting live with real proof",tag:"build"},{t:"Reconnect with Chris + Behrat",tag:"people"}]},
+  ]},
+];
+const KEY='road_sept_v2';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{done={}}
+let openState={};
+function keyFor(m,b,i){return m+'|'+b+'|'+i;}
+function render(){const c=document.getElementById('content');let html='';PLAN.forEach((mo,mi)=>{html+=`<div class="month-head"><div class="month-title">${mo.month}</div><div class="month-focus">${mo.focus}</div></div>`;mo.blocks.forEach((bl,bi)=>{const bkey=mi+'-'+bi;const isOpen=openState[bkey];const total=bl.tasks.length;const nd=bl.tasks.filter((t,ti)=>done[keyFor(mi,bi,ti)]).length;html+=`<div class="block"><div class="block-head" onclick="toggle('${bkey}')"><div><div class="block-name">${bl.name}</div><div class="mini">${nd}/${total} done${bl.mini?' · '+bl.mini:''}</div></div><span class="chev ${isOpen?'open':''}">&#9660;</span></div><div class="tasks ${isOpen?'open':''}">`;
+bl.tasks.forEach((t,ti)=>{const k=keyFor(mi,bi,ti);const on=done[k];html+=`<div class="task ${on?'done':''}" onclick="tog('${k}')"><div class="box ${on?'on':''}">${on?'✓':''}</div><div class="task-txt">${t.t}<span class="tag ${t.tag}">${t.tag}</span></div></div>`;});
+html+=`</div></div>`;});});c.innerHTML=html;updateProg();}
+function toggle(k){openState[k]=!openState[k];render();}
+function tog(k){done[k]=!done[k];localStorage.setItem(KEY,JSON.stringify(done));render();}
+function updateProg(){let total=0,nd=0;PLAN.forEach((mo,mi)=>mo.blocks.forEach((bl,bi)=>bl.tasks.forEach((t,ti)=>{total++;if(done[keyFor(mi,bi,ti)])nd++;})));const pct=total?Math.round(nd/total*100):0;document.getElementById('pct').textContent=pct+'%';document.getElementById('fill').style.width=pct+'%';}
+function resetAll(){if(confirm('Reset all progress?')){done={};localStorage.setItem(KEY,JSON.stringify(done));render();}}
+openState['0-0']=true;
+render();
+</script>
+</body>
+</html>

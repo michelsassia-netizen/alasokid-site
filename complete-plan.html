@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sept Plan">
+<meta name="theme-color" content="#0d1b2a">
+<title>Complete Road to September</title>
+<style>
+  :root{
+    --navy:#0d1b2a; --navy2:#16304a; --steel:#22557a;
+    --paper:#f4f2ec; --white:#fff; --line:#ddd7ca; --line2:#ebe6db;
+    --red:#c1272d; --green:#1b7a4b; --gold:#c9a227;
+    --text:#26333f; --muted:#6d7885; --ink:#182430;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--paper);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.55;}
+  body{max-width:880px;margin:0 auto;padding-bottom:70px;}
+  header{background:linear-gradient(135deg,var(--navy),var(--steel));color:#fff;padding:24px 22px 16px;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:50;}
+  .kicker{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  h1{font-size:22px;font-weight:800;margin-top:4px;letter-spacing:-.3px;}
+  .sub{font-size:12.5px;color:#c0ccd8;margin-top:5px;max-width:640px;}
+  .flag{height:3px;background:linear-gradient(90deg,var(--navy) 0 50%,var(--red) 50% 100%);margin-top:11px;border-radius:2px;}
+  .prog-wrap{padding:14px 22px 6px;background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:82px;z-index:49;}
+  .prog-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px;}
+  .prog-row b{color:var(--navy);}
+  .bar{background:var(--line);border-radius:4px;height:7px;overflow:hidden;}
+  .fill{background:linear-gradient(90deg,var(--green),var(--gold));height:100%;width:0;transition:.4s;}
+  .tabs{display:flex;background:var(--navy);overflow-x:auto;scrollbar-width:none;position:sticky;top:126px;z-index:48;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{background:none;border:none;border-bottom:3px solid transparent;color:#9fb0c0;padding:11px 15px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap;flex-shrink:0;}
+  .tab.active{color:#fff;border-bottom-color:var(--gold);background:var(--navy2);}
+  .view{display:none;padding:8px 16px;} .view.active{display:block;}
+  .intro{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--steel);border-radius:9px;padding:13px 15px;margin:12px 0;font-size:12.5px;color:var(--text);}
+  .intro b{color:var(--navy);}
+  .week{margin-bottom:8px;}
+  .week-head{background:var(--navy2);color:#fff;border-radius:9px 9px 0 0;padding:11px 15px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+  .week-head .wk-prog{font-size:11px;color:var(--gold);font-weight:600;}
+  .day{background:var(--white);border:1px solid var(--line);border-top:none;padding:11px 15px;}
+  .day:last-child{border-radius:0 0 9px 9px;}
+  .day-label{font-size:12px;font-weight:700;color:var(--steel);margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px;}
+  .task{display:flex;align-items:flex-start;gap:10px;padding:6px 0;cursor:pointer;}
+  .box{width:19px;height:19px;border:2px solid var(--line);border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:.15s;}
+  .box.on{background:var(--green);border-color:var(--green);color:#fff;font-size:11px;}
+  .task-txt{font-size:13px;color:var(--text);}
+  .task.done .task-txt{color:var(--muted);text-decoration:line-through;}
+  .tag{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:1px 5px;border-radius:3px;margin-left:5px;vertical-align:middle;}
+  .tag.build{background:#e7f3ec;color:var(--green);} .tag.cert{background:#eef2f8;color:var(--steel);}
+  .tag.show{background:#fbe9ea;color:var(--red);} .tag.people{background:#fbf2e0;color:#8a6d1a;}
+  .tag.myo{background:#ece7f5;color:#5b3a9a;} .tag.learn{background:#e3eef0;color:#1f6b7a;}
+  .know{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin-bottom:11px;border-top:3px solid var(--gold);}
+  .know h3{font-size:14px;color:var(--navy);margin-bottom:8px;}
+  .know p{font-size:12.5px;color:var(--text);margin-bottom:7px;}
+  .know b{color:var(--ink);}
+  .know .lvl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:2px 7px;border-radius:4px;margin-left:6px;}
+  .lvl.have{background:#e7f3ec;color:var(--green);} .lvl.gap{background:#fbe9ea;color:var(--red);} .lvl.build{background:#fbf2e0;color:#8a6d1a;}
+  .foot{text-align:center;font-size:11px;color:var(--muted);padding:20px;}
+  .reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:6px 12px;font-size:11px;font-family:inherit;cursor:pointer;}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">MYO AI Champion · AI Consultant</div>
+  <h1>Complete Road to September</h1>
+  <div class="sub">The full knowledge map + a day-by-day plan. Tick as you go.</div>
+  <div class="flag"></div>
+</header>
+<div class="prog-wrap">
+  <div class="prog-row"><span>Overall progress</span><b id="pct">0%</b></div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+</div>
+<div class="tabs" id="tabs">
+  <button class="tab active" onclick="show('knowledge',event)">📚 Knowledge Map</button>
+  <button class="tab" onclick="show('plan',event)">🗓️ Day by Day</button>
+</div>
+<div id="knowledge" class="view active">
+  <div class="intro">The complete knowledge to be a full MYO AI champion <b>and</b> a credible AI consultant. Tagged by where you stand: <b>Have</b> = solid, <b>Build</b> = in progress, <b>Gap</b> = focus here.</div>
+  <div class="know"><h3>1. Copilot & Microsoft AI <span class="lvl build">Build</span></h3><p><b>Why:</b> The MYO rollout is Copilot. This is the core of the champion role.</p><p><b>Know:</b> Copilot across Teams/Outlook/Word/Excel/PowerPoint; Copilot Chat grounded on Graph; building declarative agents; licensing & staged rollout; the wider stack.</p></div>
+  <div class="know"><h3>2. AI Adoption & Enablement <span class="lvl have">Have — your edge</span></h3><p><b>Why:</b> The single fastest-growing AI role in 2026. Your natural strength.</p><p><b>Know:</b> How to run adoption sessions, build champions, measure uptake, close skill gaps, communicate to non-technical people.</p></div>
+  <div class="know"><h3>3. Governance, Security & Responsible AI <span class="lvl gap">Gap — focus here</span></h3><p><b>Why:</b> On every 2026 employer wishlist. Separates a specialist from a user.</p><p><b>Know:</b> How Copilot respects existing permissions; data protection & sensitivity labels; responsible-AI principles; when NOT to use AI.</p></div>
+  <div class="know"><h3>4. RAG — Retrieval-Augmented Generation <span class="lvl build">Build</span></h3><p><b>Why:</b> The #1 real-world enterprise build. Prove it by building one.</p><p><b>Know:</b> Chunking, embeddings, vector store, retrieval, grounding. Build it on Grann/Lekòl.</p></div>
+  <div class="know"><h3>5. AI Agents & MCP <span class="lvl build">Build</span></h3><p><b>Why:</b> Agent pipelines are specifically in demand. The "ahead of the curve" skill.</p><p><b>Know:</b> What an agent is; building one in Copilot; building one with Claude; MCP.</p></div>
+  <div class="know"><h3>6. Prompt Engineering <span class="lvl have">Have</span></h3><p><b>Why:</b> On every list. You use it daily.</p><p><b>Know:</b> Clear instructions, examples, structure, iteration. Keep sharpening; teach it to others.</p></div>
+  <div class="know"><h3>7. AI Evaluation & Judgement <span class="lvl gap">Gap — quick to close</span></h3><p><b>Why:</b> Employers want people who recognise when AI outputs are wrong.</p><p><b>Know:</b> How to check AI outputs for accuracy/hallucination; when to trust vs verify.</p></div>
+  <div class="know"><h3>8. AI Cost & ROI <span class="lvl build">Build</span></h3><p><b>Why:</b> Consultants must answer "what will this cost and what’s the return." Your Impact Log is this skill in action.</p><p><b>Know:</b> How AI pricing works; building a simple ROI case; measuring time saved & business value.</p></div>
+  <div class="know"><h3>9. The Consulting Skill Itself <span class="lvl have">Have — 6+ yrs</span></h3><p><b>Why:</b> AI consultant = half AI, half consulting.</p><p><b>Know:</b> Frame your MYO work as engagements: identified a problem → scoped it → built a solution → measured impact.</p></div>
+  <div class="know"><h3>10. A Portfolio of Proof <span class="lvl gap">Gap — the priority</span></h3><p><b>Why:</b> The 2026 market rewards measurable results in a portfolio, not tool lists.</p><p><b>Know:</b> Case studies; your live platform; the MYO adoption playbook. Ship + document = the whole game.</p></div>
+  <div class="know" style="border-top-color:var(--steel);"><h3>📜 The Complete Course Path</h3><p><b>Already done ✅:</b> AI-900, AB-900, Google AI Essentials, Make Foundation & Intermediate, Claude 101, AI Fluency, Teaching AI Fluency, Claude Code, Claude Code in Action, Introduction to Agents, Agent Skills, Subagents.</p><p><b>Still to do — priority order:</b> 1. AB-731 (AI Transformation Leader). 2. Anthropic MCP courses. 3. Microsoft Learn: Copilot Studio. 4. Microsoft Learn: Responsible AI modules. 5. Microsoft Applied Skills: 'Create agents with Copilot Studio'.</p></div>
+</div>
+<div id="plan" class="view">
+  <div class="intro"><b>~1–2 focused hours a day.</b> Each day has 2–3 concrete actions. If a day slips, carry it forward — protect the <span style="color:var(--red);font-weight:700;">show</span> and <span style="color:var(--green);font-weight:700;">build</span> tasks above the rest.</div>
+  <div id="days"></div>
+</div>
+<div style="text-align:center;padding:0 16px 10px;"><button class="reset" onclick="resetAll()">Reset progress</button></div>
+<div class="foot">Saved on this device · Ou kapab. 🇭🇹</div>
+<script>
+const WEEKS=[
+  {label:"Week 1 · Aug 11–17 · Foundations + Governance",days:[
+    {d:"Mon Aug 11",t:[{x:"Send Verny the AB-900 + catch-up email if not already sent",g:"people"},{x:"Open Copilot app → check if 'Create agent' is available to you",g:"myo"},{x:"Log 2 Copilot wins in the Impact Log",g:"show"}]},
+    {d:"Tue Aug 12",t:[{x:"Start AB-731 on ESI — business value module",g:"cert"},{x:"Governance: read Microsoft Learn on Copilot data protection (30 min)",g:"learn"},{x:"Log Copilot wins",g:"show"}]},
+    {d:"Wed Aug 13",t:[{x:"AB-731 — continue business value / opportunities module",g:"cert"},{x:"Governance: read on sensitivity labels + Purview/DLP basics (30 min)",g:"learn"},{x:"Draft 3 sections of the MYO agent FAQ doc",g:"myo"}]},
+    {d:"Thu Aug 14",t:[{x:"Update LinkedIn headline: add 'Microsoft 365 Copilot Specialist'",g:"show"},{x:"Governance: write yourself a 1-paragraph 'is Copilot safe?' answer",g:"learn"},{x:"Log Copilot wins",g:"show"}]},
+    {d:"Fri Aug 15",t:[{x:"Send CV to Chris (recruiter) asking for his honest read",g:"people"},{x:"AB-731 — implementation & adoption module",g:"cert"},{x:"Finish the MYO agent FAQ doc first draft",g:"myo"}]},
+    {d:"Sat Aug 16 (lighter)",t:[{x:"Anthropic: start 'Introduction to MCP' course",g:"learn"},{x:"Start Microsoft Learn: Copilot Studio learning path",g:"learn"},{x:"Write LinkedIn About section",g:"show"}]},
+    {d:"Sun Aug 17 (lighter)",t:[{x:"Microsoft Learn: Responsible AI modules",g:"learn"},{x:"Review week · plan the flagship RAG build",g:"build"}]},
+  ]},
+  {label:"Week 2 · Aug 18–24 · Ship the Flagship RAG",days:[
+    {d:"Mon Aug 18",t:[{x:"Flagship: pick it (Lekòl AI or Grann) + gather knowledge from sources you OWN",g:"build"},{x:"AB-731 — Azure AI/Foundry service-to-scenario cheat sheet",g:"cert"}]},
+    {d:"Tue Aug 19",t:[{x:"RAG build: extract knowledge from the prompt into a structured file",g:"build"},{x:"Log Copilot wins",g:"show"}]},
+    {d:"Wed Aug 20",t:[{x:"RAG build: add embeddings + retrieval to the Worker (with Claude Code)",g:"build"},{x:"AB-731 — practice questions",g:"cert"}]},
+    {d:"Thu Aug 21",t:[{x:"RAG build: test retrieval, tighten, deploy live",g:"build"},{x:"Finish 'Introduction to MCP'; continue Copilot Studio path",g:"learn"}]},
+    {d:"Fri Aug 22",t:[{x:"Book AB-731 exam (aim next week)",g:"cert"},{x:"Build a simple MYO knowledge agent v1",g:"myo"}]},
+    {d:"Sat Aug 23 (lighter)",t:[{x:"Write the flagship RAG case study",g:"show"},{x:"Post on LinkedIn about the RAG build",g:"show"}]},
+    {d:"Sun Aug 24 (lighter)",t:[{x:"Review · rest",g:"learn"}]},
+  ]},
+  {label:"Week 3 · Aug 25–31 · Certify + Package",days:[
+    {d:"Mon Aug 25",t:[{x:"AB-731 final revision",g:"cert"},{x:"Capture MYO Copilot baselines + adoption data",g:"myo"}]},
+    {d:"Tue Aug 26",t:[{x:"Sit AB-731 exam",g:"cert"},{x:"Post on LinkedIn after passing",g:"show"}]},
+    {d:"Wed Aug 27",t:[{x:"Write the 'How we adopted AI at MYO' playbook for Verny's rollout",g:"show"},{x:"Add AB-731 to LinkedIn + CV",g:"show"}]},
+    {d:"Thu Aug 28",t:[{x:"Write a case study for an MYO automation",g:"show"},{x:"AI evaluation: write your 'how I check AI outputs' talking point",g:"learn"}]},
+    {d:"Fri Aug 29",t:[{x:"Update KreyolAIHub consulting page with case studies",g:"build"},{x:"Set up saved job searches",g:"show"}]},
+    {d:"Sat Aug 30 (lighter)",t:[{x:"Prepare Verny catch-up talking track",g:"people"},{x:"Prepare your 'why me' story",g:"people"}]},
+    {d:"Sun Aug 31 (lighter)",t:[{x:"Review everything · rest before September",g:"learn"}]},
+  ]},
+  {label:"Week 4 · Sep 1–7 · Arrive",days:[
+    {d:"Mon Sep 1",t:[{x:"Have the Verny catch-up: demo the impact app + flagship RAG build",g:"people"},{x:"Share the MYO adoption playbook",g:"people"}]},
+    {d:"Tue Sep 2",t:[{x:"Ask Verny directly to be involved in the AI implementation work",g:"people"},{x:"Offer to run a short Copilot intro for a team",g:"myo"}]},
+    {d:"Wed Sep 3",t:[{x:"Apply to 2–3 strongest-fit AI enablement / Copilot roles",g:"show"},{x:"Reconnect with Chris + Behrat",g:"people"}]},
+    {d:"Thu Sep 4",t:[{x:"Finish Microsoft Learn Responsible AI + Copilot Studio path",g:"learn"},{x:"Book Microsoft Applied Skills: 'Create agents with Copilot Studio'",g:"cert"},{x:"Log ongoing Copilot + agent impact",g:"show"}]},
+    {d:"Fri Sep 5",t:[{x:"Review: AB-731 done · flagship shipped · case studies ready · playbook shared",g:"show"},{x:"You are operating as an AI champion + consultant. Keep shipping.",g:"build"}]},
+  ]},
+];
+const KEY='complete_sept_v1';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{done={}}
+let openW={};
+function show(v,e){document.querySelectorAll('.view').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(v).classList.add('active');e.target.classList.add('active');window.scrollTo(0,0);}
+function k(wi,di,ti){return wi+'|'+di+'|'+ti;}
+function renderDays(){
+  let html='';
+  WEEKS.forEach((w,wi)=>{
+    const isOpen=openW[wi]!==false;
+    let tot=0,nd=0;
+    w.days.forEach((day,di)=>day.t.forEach((t,ti)=>{tot++;if(done[k(wi,di,ti)])nd++;}));
+    html+=`<div class="week"><div class="week-head" onclick="tw(${wi})"><span>${w.label}</span><span class="wk-prog">${nd}/${tot}${isOpen?' ▲':' ▼'}</span></div>`;
+    if(isOpen){w.days.forEach((day,di)=>{html+=`<div class="day"><div class="day-label">${day.d}</div>`;day.t.forEach((t,ti)=>{const kk=k(wi,di,ti);const on=done[kk];html+=`<div class="task ${on?'done':''}" onclick="tog('${kk}')"><div class="box ${on?'on':''}">${on?'✓':''}</div><div class="task-txt">${t.x}<span class="tag ${t.g}">${t.g}</span></div></div>`;});html+=`</div>`;});}
+    html+=`</div>`;
+  });
+  document.getElementById('days').innerHTML=html;
+}
+function tw(wi){openW[wi]=(openW[wi]===false)?true:false;renderDays();}
+function tog(kk){done[kk]=!done[kk];localStorage.setItem(KEY,JSON.stringify(done));renderDays();updateProg();}
+function updateProg(){let tot=0,nd=0;WEEKS.forEach((w,wi)=>w.days.forEach((day,di)=>day.t.forEach((t,ti)=>{tot++;if(done[k(wi,di,ti)])nd++;})));const pct=tot?Math.round(nd/tot*100):0;document.getElementById('pct').textContent=pct+'%';document.getElementById('fill').style.width=pct+'%';}
+function resetAll(){if(confirm('Reset all progress?')){done={};localStorage.setItem(KEY,JSON.stringify(done));renderDays();updateProg();}}
+renderDays();updateProg();
+</script>
+</body>
+</html>
