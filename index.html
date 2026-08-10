@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sassia HQ">
+<meta name="theme-color" content="#0d1b2a">
+<title>Sassia HQ</title>
+<style>
+  :root{
+    --navy:#0d1b2a; --navy2:#16304a; --steel:#22557a;
+    --paper:#f4f2ec; --white:#fff; --line:#dcd6c9;
+    --red:#c1272d; --green:#1b7a4b; --gold:#c9a227;
+    --text:#26333f; --muted:#6d7885;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--paper);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+  body{max-width:720px;margin:0 auto;min-height:100vh;padding-bottom:40px;}
+
+  header{background:linear-gradient(135deg,var(--navy),var(--steel));color:#fff;padding:34px 24px 26px;border-bottom:3px solid var(--gold);}
+  .flag-dot{display:inline-block;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;}
+  h1{font-size:27px;font-weight:800;margin-top:6px;letter-spacing:-.4px;}
+  .tag{font-size:13px;color:#c0ccd8;margin-top:6px;}
+  .flag{height:3px;background:linear-gradient(90deg,var(--navy) 0 50%,var(--red) 50% 100%);margin-top:16px;border-radius:2px;max-width:120px;}
+
+  .section-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700;padding:24px 24px 10px;}
+
+  .grid{padding:0 16px;display:grid;gap:12px;}
+  a.card{display:block;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:transform .12s, box-shadow .12s;border-left:5px solid var(--steel);}
+  a.card:active{transform:scale(.985);}
+  a.card.plan{border-left-color:var(--gold);}
+  a.card.log{border-left-color:var(--green);}
+  a.card.june{border-left-color:var(--red);}
+  a.card.faq{border-left-color:var(--navy2);}
+  .card-icon{font-size:22px;margin-bottom:8px;display:block;}
+  .card-title{font-size:16.5px;font-weight:800;color:var(--navy);}
+  .card-desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45;}
+  .card-arrow{position:absolute;right:16px;top:18px;color:var(--line);font-size:18px;}
+
+  .note{margin:26px 20px 0;background:#fbf6e6;border:1px solid #ecdfa8;border-radius:11px;padding:14px 16px;font-size:12.5px;color:#6b5d1f;line-height:1.55;}
+  .note b{color:#4a3f12;}
+  .foot{text-align:center;font-size:11px;color:var(--muted);padding:26px 20px 0;line-height:1.7;}
+  .foot b{color:var(--navy);}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="flag-dot">🇭🇹 KreyòlAIHub · MYO</span>
+  <h1>Sassia HQ</h1>
+  <div class="tag">Everything in one place. Build the proof. Land the role.</div>
+  <div class="flag"></div>
+</header>
+
+<div class="section-label">Career — Road to the AI team</div>
+<div class="grid">
+  <a class="card plan" href="complete-plan.html">
+    <span class="card-arrow">›</span>
+    <span class="card-icon">⭐</span>
+    <div class="card-title">Complete Road to September</div>
+    <div class="card-desc">Knowledge map + full course path + day-by-day plan to Sept. MYO AI champion + AI consultant. Start here.</div>
+  </a>
+  <a class="card plan" href="road-to-september.html">
+    <span class="card-arrow">›</span>
+    <span class="card-icon">🎯</span>
+    <div class="card-title">Road to September (Overview)</div>
+    <div class="card-desc">The phase-level plan: ship the flagship build, AB-731, MYO adoption, help Verny's rollout.</div>
+  </a>
+  <a class="card plan" href="september-plan.html">
+    <span class="card-arrow">›</span>
+    <span class="card-icon">🎯</span>
+    <div class="card-title">Road to September</div>
+    <div class="card-desc">8-week plan to land the Landsec AI implementation team. Certs, builds, and making them see it.</div>
+  </a>
+  <a class="card log" href="impact-log.html">
+    <span class="card-arrow">›</span>
+    <span class="card-icon">📊</span>
+    <div class="card-title">Copilot Impact Log</div>
+    <div class="card-desc">Track what Copilot saves you, daily. Builds the evidence that proves the licence was worth it.</div>
+  </a>
+  <a class="card june" href="june-roadmap.html">
+    <span class="card-arrow">›</span>
+    <span class="card-icon">🔥</span>
+    <div class="card-title">Study Roadmap</div>
+    <div class="card-desc">The detailed day-by-day cert & build sprint. AB-900, MCP, RAG, and more.</div>
+  </a>
+</div>
+
+<div class="note">
+  <b>Add to home screen:</b> open this page in Safari (iPhone) or Chrome (Android), tap Share / menu → <b>Add to Home Screen</b>. Then it's one tap away, works offline, and each tool remembers your progress on this device.
+</div>
+
+<div class="foot">
+  Progress saves per-device in your browser.<br>
+  Pick one device as home and stay there.<br><br>
+  <b>Ou kapab.</b> 🇭🇹
+</div>
+
+</body>
+</html>
