@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sassia Roadmap">
+<meta name="theme-color" content="#0A0A0F">
+<title>Sassia · AI Consultant Roadmap 🇭🇹</title>
+<style>
+  :root{--gold:#D4AF37;--blue:#3B82F6;--purple:#8B5CF6;--green:#10B981;--bg:#0A0A0F;--bg2:#0D1020;--bg3:#111128;--surface:#161630;--border:#1e1e3a;--text:#E8E0D0;--muted:#666680;--done-bg:#0a1a0a;--done-text:#4a6a4a;--success:#4CAF50;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--bg);color:var(--text);font-family:'Georgia','Times New Roman',serif;min-height:100vh;overflow-x:hidden;}
+  .header{background:linear-gradient(135deg,#0a1230 0%,#1a0800 100%);padding:20px 18px 14px;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:200;}
+  .header-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .header-title{flex:1;}
+  .header-sub{font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+  .header-name{font-size:20px;font-weight:bold;color:#fff;}
+  .header-pct{text-align:right;}
+  .header-pct-num{font-size:28px;font-weight:bold;color:var(--gold);line-height:1;}
+  .header-pct-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+  .progress-bar-bg{background:var(--border);border-radius:4px;height:5px;}
+  .progress-bar-fill{background:linear-gradient(90deg,var(--gold),#f5d060);height:100%;border-radius:4px;transition:width 0.4s ease;}
+  .tabs{display:flex;background:#06060e;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;font-size:12px;font-family:'Georgia',serif;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all 0.2s;}
+  .tab.active{background:#0d1b3e;color:var(--phase-color,var(--gold));border-bottom-color:var(--phase-color,var(--gold));font-weight:bold;}
+  .tab-pct{display:block;font-size:10px;margin-top:2px;}
+  .phase-header{padding:14px 18px 10px;background:#0d1830;}
+  .phase-title{font-size:17px;font-weight:bold;}
+  .phase-sub{font-size:12px;color:var(--muted);margin-top:2px;}
+  .phase-prog{margin-top:10px;}
+  .phase-prog-row{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;}
+  .phase-prog-row span:last-child{color:var(--phase-color,var(--gold));}
+  .phase-bar-bg{background:var(--border);border-radius:3px;height:4px;}
+  .phase-bar-fill{height:100%;border-radius:3px;transition:width 0.4s;}
+  .week{margin-bottom:1px;}
+  .week-header{width:100%;background:var(--bg3);border:none;border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--text);font-family:'Georgia',serif;text-align:left;}
+  .week-title{font-size:13px;font-weight:bold;}
+  .week-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+  .week-right{display:flex;align-items:center;gap:10px;}
+  .ring{position:relative;width:38px;height:38px;flex-shrink:0;}
+  .ring svg{transform:rotate(-90deg);}
+  .ring-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:9px;font-weight:bold;}
+  .chevron{color:var(--muted);font-size:12px;transition:transform 0.2s;}
+  .chevron.open{transform:rotate(180deg);}
+  .day-section{border-bottom:1px solid var(--border);}
+  .day-label{padding:9px 18px 4px;font-size:11px;font-weight:bold;letter-spacing:0.5px;text-transform:uppercase;}
+  .task-btn{width:100%;background:transparent;border:none;border-top:1px solid #0d0d1a;padding:11px 18px 11px 52px;display:flex;align-items:flex-start;cursor:pointer;text-align:left;position:relative;transition:background 0.15s;font-family:'Georgia',serif;}
+  .task-btn.done{background:var(--done-bg);}
+  .task-btn:active{opacity:0.75;}
+  .checkbox{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;border:2px solid rgba(255,255,255,0.15);background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;}
+  .checkbox.checked{border:none;background:var(--success);}
+  .checkbox-tick{color:#fff;font-size:14px;line-height:1;}
+  .task-text{font-size:13px;color:var(--text);line-height:1.5;transition:all 0.2s;}
+  .task-text.done{color:var(--done-text);text-decoration:line-through;}
+  .bottom-bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#0a1230,#1a0800);border-top:2px solid var(--gold);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;z-index:200;}
+  .bottom-haitian{font-size:12px;color:var(--gold);font-style:italic;}
+  .bottom-count{font-size:11px;color:var(--muted);}
+  .spacer{height:60px;}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-top">
+    <span style="font-size:26px">🇭🇹</span>
+    <div class="header-title">
+      <div class="header-sub">KreyolAIHub</div>
+      <div class="header-name">Sassia's Roadmap</div>
+    </div>
+    <div class="header-pct">
+      <div class="header-pct-num" id="totalPct">0%</div>
+      <div class="header-pct-label" id="totalLabel">0/0 done</div>
+    </div>
+  </div>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="totalBar" style="width:0%"></div></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div id="phaseContent"></div>
+<div class="spacer"></div>
+<div class="bottom-bar">
+  <span class="bottom-haitian">Ou kapab. 🇭🇹</span>
+  <span class="bottom-count" id="bottomCount">loading...</span>
+</div>
+<script>
+const PHASES=[
+  {key:"sprint",label:"🔥 Sprint",subtitle:"Mar 8–22 · AB-900 + Copilot",color:"#D4AF37",weeks:[
+    {label:"Week 1 · Copilot Deep Dive",days:[
+      {day:"Day 1 · Sun Mar 8",tasks:["Microsoft Learn: Get Started with Copilot (full free path)","Download Microsoft 365 apps + set up practice environment"]},
+      {day:"Day 2 · Mon Mar 9",tasks:["Microsoft Learn: Craft Effective Prompts — all modules","Practise 10 Copilot prompts in Word, Outlook, Teams"]},
+      {day:"Day 3 · Tue Mar 10",tasks:["AB-900 Study: Business value of Microsoft 365 Copilot","Copilot in Excel — data analysis + formula suggestions"]},
+      {day:"Day 4 · Wed Mar 11",tasks:["AB-900 Study: Core services, security + identity","Copilot in PowerPoint — generate a deck from a prompt"]},
+      {day:"Day 5 · Thu Mar 12",tasks:["AB-900 Study: Copilot agents — what they are + how they work","Copilot in Teams — meeting summaries + chat assistance"]},
+      {day:"Day 6 · Fri Mar 13",tasks:["AB-900 Study: Data protection, governance + compliance","Post LinkedIn: 'Preparing for AB-900 Copilot certification'"]},
+      {day:"Day 7 · Sat Mar 14",tasks:["AB-900 free practice assessment on Microsoft Learn","Review all weak areas from practice test carefully"]},
+    ]},
+    {label:"Week 2 · Exam Week 🎓",days:[
+      {day:"Day 8 · Sun Mar 15",tasks:["Revision: Copilot admin centres — Exchange, SharePoint, Teams, Entra, Purview","Practise Copilot in Outlook — draft + summarise emails"]},
+      {day:"Day 9 · Mon Mar 16",tasks:["Revision: Microsoft Entra ID, conditional access, SSO","Practise Copilot in Word — rewrite, summarise, draft"]},
+      {day:"Day 10 · Tue Mar 17",tasks:["Full timed mock exam — AB-900 practice assessment","Review every wrong answer carefully"]},
+      {day:"Day 11 · Wed Mar 18",tasks:["Final weak area revision — focus only on gaps","Book AB-900 exam on Pearson VUE for Fri Mar 20"]},
+      {day:"Day 12 · Thu Mar 19",tasks:["Light revision only — read notes, relax","Prepare for exam: ID ready, quiet space, water"]},
+      {day:"Day 13 · Fri Mar 20",tasks:["🎓 SIT AB-900 EXAM — Microsoft 365 Copilot & Agent Admin","Post on LinkedIn IMMEDIATELY after passing 🎉"]},
+      {day:"Day 14 · Sat Mar 21",tasks:["Celebrate + rest 🇭🇹🎉","Add AB-900 cert to LinkedIn — update headline"]},
+      {day:"Day 15 · Sun Mar 22",tasks:["Final Copilot practice in all 5 apps — confidence run","You are ready for Day 1 at work. Go! 🔥"]},
+    ]}
+  ]},
+  {key:"month1",label:"Month 1",subtitle:"Mar/Apr · New Job + Make Foundation",color:"#3B82F6",weeks:[
+    {label:"Week 3 · Day 1 at Work + Brand",days:[
+      {day:"Mon Mar 23 — Day 1!",tasks:["Use Copilot in Teams, Outlook, Word from hour 1 at new job","Update LinkedIn: 'AI & Copilot Consultant | AB-900 Certified | KreyolAIHub'"]},
+      {day:"Tue",tasks:["Enrol Make Academy Foundation — Module 1","Set up Calendly with 3 service options"]},
+      {day:"Wed",tasks:["Make Foundation — Module 2","Build 1-page consulting website"]},
+      {day:"Thu",tasks:["Make Foundation — Module 3","Message 5 people in your network about AI consulting"]},
+      {day:"Fri",tasks:["Make Foundation — complete + badge earned 🏅","Post LinkedIn: 'Just completed Make Foundation!'"]},
+      {day:"Sat",tasks:["Start Microsoft AI Business Professional on Microsoft Learn","Pitch 1 free Copilot workshop to a community org"]},
+      {day:"Sun",tasks:["Review week + plan Week 2","Follow up on any messages sent this week"]},
+    ]},
+    {label:"Week 4 · First Clients 💼",days:[
+      {day:"Mon",tasks:["AI Business Professional study — 30 mins lunch break","Post LinkedIn: what Copilot can do for small businesses"]},
+      {day:"Tue",tasks:["Make Intermediate — Module 1","Send pitch emails to 3 small businesses or diaspora orgs"]},
+      {day:"Wed",tasks:["Copilot in Excel at work — document what it did","Offer free 30min AI audit call to 2 contacts"]},
+      {day:"Thu",tasks:["Make Intermediate — webhooks module","Create a simple PDF one-pager of your consulting services"]},
+      {day:"Fri",tasks:["Copilot in Teams — meeting summary screenshot","Post LinkedIn: Copilot before/after example from your week"]},
+      {day:"Sat",tasks:["Build first Make automation for KreyolAIHub (Gumroad → email)","Screenshot automation — share as LinkedIn post"]},
+      {day:"Sun",tasks:["Rest + review wins","Book first discovery call if not done"]},
+    ]},
+  ]},
+  {key:"month2",label:"Month 2",subtitle:"Apr/May · AI Business Professional Exam",color:"#8B5CF6",weeks:[
+    {label:"Week 7 · Exam Prep + Clients",days:[
+      {day:"Mon",tasks:["AI Business Professional — intensive exam prep (AB-730)","Land 2nd paid client — offer Copilot or automation package"]},
+      {day:"Tue",tasks:["Python basics — freeCodeCamp YouTube (start 4hr course)","Post LinkedIn 3x this week — schedule posts in advance"]},
+      {day:"Wed",tasks:["Make Advanced — Module 1","Follow up with all warm leads"]},
+      {day:"Thu",tasks:["AI Business Professional — mock exam practice","Pitch KreyolAIHub workshop to diaspora organisation"]},
+      {day:"Fri",tasks:["AI Business Professional — book exam (AB-730)","Post LinkedIn: 'Sitting AI Business Professional this month'"]},
+      {day:"Sat",tasks:["Python freeCodeCamp — continue (target 2hrs today)","Build Make scenario for a client as demo"]},
+      {day:"Sun",tasks:["Rest + review","Set income target for week 8"]},
+    ]},
+    {label:"Week 8 · Sit AI Business Professional 🎓",days:[
+      {day:"Mon",tasks:["Final AI Business Professional revision","Prepare client proposals for 2 new leads"]},
+      {day:"Tue",tasks:["Light revision only — rest before exam","Prepare ID and exam setup"]},
+      {day:"Wed",tasks:["🎓 SIT AB-730: AI Business Professional EXAM","Post on LinkedIn after passing 🎉"]},
+      {day:"Thu",tasks:["Celebrate + add cert to LinkedIn ✅","Python freeCodeCamp — resume course"]},
+      {day:"Fri",tasks:["Make Advanced — continue modules","Deliver workshop #2 — collect testimonial"]},
+      {day:"Sat",tasks:["Python freeCodeCamp — complete course 🏅","Review all Make Advanced progress"]},
+      {day:"Sun",tasks:["Plan Month 3 — Claude API + MCP","Target: £500–£800 earned by now"]},
+    ]},
+  ]},
+  {key:"month3",label:"Month 3",subtitle:"May/Jun · Claude API + MCP + Agent Skills",color:"#10B981",weeks:[
+    {label:"Week 9–10 · Claude API + MCP Certs",days:[
+      {day:"Week 9 Mon",tasks:["Enrol: Building with Claude API — Anthropic Skilljar","Post LinkedIn: starting Anthropic Claude API certification"]},
+      {day:"Week 9 Mid-week",tasks:["Claude API — complete all modules (2–3 hrs/day)","Land 3rd retainer client — offer monthly package £500"]},
+      {day:"Week 9 Fri",tasks:["Claude API — final assessment + certificate 🎓","Share Anthropic Claude API certificate on LinkedIn ✅"]},
+      {day:"Week 10 Mon",tasks:["Start MCP course (Skilljar) — Module 1: What is MCP?","Post LinkedIn: 'I just earned my Claude API cert'"]},
+      {day:"Week 10 Mid-week",tasks:["MCP — complete all modules","Make Advanced — complete + badge earned 🏅"]},
+      {day:"Week 10 Fri",tasks:["MCP — final assessment + certificate 🎓","Post LinkedIn: MCP certificate + what you built"]},
+    ]},
+    {label:"Week 11–12 · Agent Skills + Make AI",days:[
+      {day:"Week 11 Mon",tasks:["Introduction to Agent Skills — Skilljar Module 1","Post LinkedIn: month 3 recap — certs, clients, wins"]},
+      {day:"Week 11 Mid-week",tasks:["Agent Skills — Module 2: Building + configuring skills","Pitch 2 new clients using full cert stack"]},
+      {day:"Week 11 Fri",tasks:["Agent Skills — complete + certificate 🎓","Share Agent Skills badge on LinkedIn ✅"]},
+      {day:"Week 12 Mon",tasks:["Make AI Automation course — start (Make Academy)","Target: £800–£1,200/month by end of Month 3"]},
+      {day:"Week 12 Mid-week",tasks:["Make AI — complete + badge earned 🏅","Set up KreyolAIHub Gumroad passive income products"]},
+      {day:"Week 12 Sun",tasks:["Plan Month 4 — AI Transformation Leader","Review: 9 certs earned, 3 to go 🔥"]},
+    ]},
+  ]},
+  {key:"month4",label:"Month 4 👑",subtitle:"Jun/Jul · AI Transformation Leader",color:"#D4AF37",weeks:[
+    {label:"Week 13–14 · Transformation Leader Prep",days:[
+      {day:"Week 13 Mon",tasks:["Microsoft AI Transformation Leader — start Microsoft Learn path","Update all certs on LinkedIn — full stack visible"]},
+      {day:"Week 13 Mid-week",tasks:["Transformation Leader study — leadership modules","Pitch 2 organisations for AI training contracts"]},
+      {day:"Week 13 Fri",tasks:["Transformation Leader — mock exam practice","Post LinkedIn: '3 months in — here is what I built'"]},
+      {day:"Week 14 Mon",tasks:["Transformation Leader — intensive final revision","Update consulting website with full cert stack"]},
+      {day:"Week 14 Wed",tasks:["🎓 SIT AI Transformation Leader EXAM 👑","Post on LinkedIn immediately after passing 🎉"]},
+      {day:"Week 14 Fri",tasks:["Celebrate + add final cert to LinkedIn ✅","10 certs complete — FULL CONSULTANT 🇭🇹🔥"]},
+    ]},
+    {label:"Week 15–16 · Full Consultant Launch 🚀",days:[
+      {day:"Week 15 Mon",tasks:["All 10+ certs on LinkedIn ✅","Update CV, website, and email signature"]},
+      {day:"Week 15 Mid-week",tasks:["Lock in 2–3 retainer clients @ £500/month each","Post LinkedIn: full certification stack photo"]},
+      {day:"Week 15 Fri",tasks:["Plan next 6 months of consulting growth","Target: £1,200–£2,000/month by Summer 2026 💰"]},
+      {day:"Week 16 · All week",tasks:["Applied Skills: Drive Copilot User Enablement — Microsoft (free credential)","Deliver workshops, expand KreyolAIHub, scale income 🇭🇹💰"]},
+    ]},
+  ]},
+];
+function loadChecked(){try{return JSON.parse(localStorage.getItem('sassia_v2')||'{}')}catch{return{}}}
+function saveChecked(c){try{localStorage.setItem('sassia_v2',JSON.stringify(c))}catch{}}
+let checked=loadChecked();
+let activePhase='sprint';
+let collapsed={};
+function taskKey(phaseKey,weekLabel,dayLabel,task){return `${phaseKey}|${weekLabel}|${dayLabel}|${task}`;}
+function getPhaseProgress(phase){let total=0,done=0;for(const w of phase.weeks)for(const d of w.days)for(const t of d.tasks){total++;if(checked[taskKey(phase.key,w.label,d.day,t)])done++;}return{total,done,pct:total?Math.round(done/total*100):0};}
+function getAllProgress(){let total=0,done=0;for(const p of PHASES){const prog=getPhaseProgress(p);total+=prog.total;done+=prog.done;}return{total,done,pct:total?Math.round(done/total*100):0};}
+function renderTabs(){const tabs=document.getElementById('tabs');tabs.innerHTML=PHASES.map(p=>{const prog=getPhaseProgress(p);const isActive=p.key===activePhase;const pctLabel=prog.pct===100?'✓ Done':prog.pct+'%';const pctColor=prog.pct===100?'#4CAF50':(isActive?'#aaa':'#444');return `<button class="tab ${isActive?'active':''}" onclick="switchPhase('${p.key}')" style="--phase-color:${p.color}">${p.label}<span class="tab-pct" style="color:${pctColor}">${pctLabel}</span></button>`;}).join('');}
+function renderRing(pct,color){const r=16,cx=19,cy=19,circ=2*Math.PI*r;const dash=pct/100*circ;return `<div class="ring"><svg width="38" height="38" viewBox="0 0 38 38"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1e1e3a" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="${dash} ${circ}" stroke-linecap="round"/></svg><div class="ring-label" style="color:${color}">${pct}%</div></div>`;}
+function renderPhase(){const phase=PHASES.find(p=>p.key===activePhase);const prog=getPhaseProgress(phase);let html=`<div class="phase-header"><div class="phase-title" style="color:${phase.color}">${phase.label}</div><div class="phase-sub">${phase.subtitle}</div><div class="phase-prog"><div class="phase-prog-row"><span>${prog.done} of ${prog.total} tasks complete</span><span>${prog.pct}%</span></div><div class="phase-bar-bg"><div class="phase-bar-fill" style="width:${prog.pct}%;background:${phase.color}"></div></div></div></div>`;
+for(const week of phase.weeks){const wKey=`${activePhase}|${week.label}`;const isOpen=collapsed[wKey]!==true;const wTasks=week.days.flatMap(d=>d.tasks.map(t=>taskKey(phase.key,week.label,d.day,t)));const wDone=wTasks.filter(k=>checked[k]).length;const wPct=Math.round(wDone/wTasks.length*100);const wStatus=wPct===100?'<span style="color:#4CAF50">✅ Complete!</span>':`<span style="color:var(--muted)">${wDone}/${wTasks.length} tasks</span>`;
+html+=`<div class="week"><button class="week-header" onclick="toggleWeek('${wKey}')"><div><div class="week-title">${week.label}</div><div class="week-sub">${wStatus}</div></div><div class="week-right">${renderRing(wPct,phase.color)}<span class="chevron ${isOpen?'open':''}">&#9660;</span></div></button>`;
+if(isOpen){for(const day of week.days){html+=`<div class="day-section"><div class="day-label" style="color:${phase.color}">📅 ${day.day}</div>`;day.tasks.forEach((task,ti)=>{const k=taskKey(phase.key,week.label,day.day,task);const isDone=!!checked[k];html+=`<button class="task-btn ${isDone?'done':''}" onclick="toggleTask('${k.replace(/'/g,"\\'")}')" ><div class="checkbox ${isDone?'checked':''}" style="${!isDone?'border-color:'+phase.color+'55':''}"> ${isDone?'<span class="checkbox-tick">✓</span>':''}</div><span class="task-text ${isDone?'done':''}">${task}</span></button>`;});html+=`</div>`;}}
+html+=`</div>`;}
+document.getElementById('phaseContent').innerHTML=html;}
+function updateHeader(){const{total,done,pct}=getAllProgress();document.getElementById('totalPct').textContent=pct+'%';document.getElementById('totalLabel').textContent=done+'/'+total+' done';document.getElementById('totalBar').style.width=pct+'%';document.getElementById('bottomCount').textContent=done+' tasks done · '+(total-done)+' to go';}
+function render(){renderTabs();renderPhase();updateHeader();}
+function switchPhase(key){activePhase=key;render();window.scrollTo(0,0);}
+function toggleWeek(wKey){collapsed[wKey]=!collapsed[wKey];renderPhase();}
+function toggleTask(key){checked[key]=!checked[key];saveChecked(checked);render();}
+render();
+</script>
+</body>
+</html>
