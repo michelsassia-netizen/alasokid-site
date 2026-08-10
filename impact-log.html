@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0d1b2a">
+<title>Copilot Impact Log · MYO</title>
+<style>
+  :root{
+    --navy:#0d1b2a; --navy2:#132a41; --ink:#1a2b3c;
+    --paper:#f5f3ee; --line:#d9d3c7; --line2:#e8e3d9;
+    --red:#c1272d; --green:#1b7a4b; --gold:#c9a227;
+    --text:#233240; --muted:#6b7785; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{background:var(--paper);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.5;}
+  body{max-width:880px;margin:0 auto;padding-bottom:60px;}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 20px 18px;position:sticky;top:0;z-index:50;border-bottom:3px solid var(--gold);}
+  .kicker{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:600;}
+  h1{font-size:21px;font-weight:700;margin-top:3px;letter-spacing:-0.2px;}
+  .sub{font-size:12.5px;color:#b8c4d0;margin-top:4px;}
+  .tabs{display:flex;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:83px;z-index:49;}
+  .tab{flex:1;background:none;border:none;border-bottom:3px solid transparent;color:#9fb0c0;padding:12px 6px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;transition:.15s;}
+  .tab.active{color:#fff;border-bottom-color:var(--gold);background:var(--navy2);}
+  .wrap{padding:20px;}
+  .view{display:none;} .view.active{display:block;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:14px 12px;text-align:center;}
+  .stat-num{font-size:26px;font-weight:800;color:var(--navy);line-height:1;}
+  .stat-lab{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;}
+  .card h2{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);margin-bottom:14px;font-weight:700;}
+  label{display:block;font-size:12px;font-weight:600;color:var(--ink);margin:12px 0 5px;}
+  label:first-of-type{margin-top:0;}
+  input,textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14px;background:var(--paper);color:var(--text);}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);background:#fff;}
+  textarea{resize:vertical;min-height:66px;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .hint{font-size:11px;color:var(--muted);margin-top:4px;font-style:italic;}
+  button.primary{background:var(--navy);color:#fff;border:none;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:16px;width:100%;transition:.15s;}
+  button.primary:active{transform:translateY(1px);}
+  button.ghost{background:none;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:7px 12px;font-size:12px;font-family:inherit;cursor:pointer;}
+  .entry{background:var(--white);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:9px;padding:13px 15px;margin-bottom:11px;}
+  .entry-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;}
+  .entry-task{font-weight:700;font-size:14.5px;color:var(--ink);}
+  .entry-date{font-size:11px;color:var(--muted);white-space:nowrap;}
+  .entry-app{display:inline-block;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--navy);background:var(--line2);padding:2px 8px;border-radius:4px;margin-bottom:7px;}
+  .entry-saved{color:var(--green);font-weight:700;}
+  .entry-body{font-size:13px;color:var(--text);margin-top:4px;}
+  .entry del{cursor:pointer;color:var(--muted);font-size:11px;float:right;}
+  .empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:13.5px;}
+  .empty b{color:var(--ink);display:block;margin-bottom:6px;font-size:15px;}
+  .cs-field{margin-bottom:16px;}
+  .cs-out{background:var(--navy);color:#eaf0f5;border-radius:12px;padding:22px;font-size:14px;line-height:1.65;white-space:pre-wrap;margin-top:8px;}
+  .cs-out .h{color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:11px;display:block;margin:14px 0 3px;}
+  .cs-out .h:first-child{margin-top:0;}
+  .tip{background:#fbf6e6;border:1px solid #ecdfa8;border-radius:9px;padding:12px 14px;font-size:12.5px;color:#6b5d1f;margin-bottom:16px;}
+  .tip b{color:#4a3f12;}
+  .footer-note{text-align:center;font-size:11px;color:var(--muted);padding:18px;}
+  .flag{height:3px;background:linear-gradient(90deg,var(--navy) 0 50%,var(--red) 50% 100%);border-radius:2px;margin:2px 0 0;}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">Landsec · MYO</div>
+  <h1>Copilot Impact Log</h1>
+  <div class="sub">Track what it saves. Build the case. Prove the licence.</div>
+  <div class="flag"></div>
+</header>
+<div class="tabs">
+  <button class="tab active" onclick="show('log')">+ Log</button>
+  <button class="tab" onclick="show('entries')">Entries</button>
+  <button class="tab" onclick="show('case')">Case Study</button>
+</div>
+<div class="wrap">
+  <section id="log" class="view active">
+    <div class="stats">
+      <div class="stat"><div class="stat-num" id="s-count">0</div><div class="stat-lab">Entries</div></div>
+      <div class="stat"><div class="stat-num" id="s-hours">0</div><div class="stat-lab">Hrs saved</div></div>
+      <div class="stat"><div class="stat-num" id="s-week">0</div><div class="stat-lab">This week</div></div>
+    </div>
+    <div class="tip"><b>Capture the baseline first.</b> Before Copilot changes a task, note how long it took the old way. The "before" is what makes the "after" provable.</div>
+    <div class="card">
+      <h2>Log an impact</h2>
+      <label>What did you do?</label>
+      <input id="f-task" placeholder="e.g. Summarised the weekly member meeting">
+      <div class="hint">Name the specific task, not "used Copilot".</div>
+      <div class="row">
+        <div><label>Where</label><select id="f-app"><option>Teams</option><option>Outlook</option><option>Word</option><option>Excel</option><option>PowerPoint</option><option>Copilot Chat</option><option>Copilot Studio (agent)</option><option>Other</option></select></div>
+        <div><label>Date</label><input type="date" id="f-date"></div>
+      </div>
+      <div class="row">
+        <div><label>Old way (mins)</label><input type="number" id="f-before" min="0" placeholder="30"></div>
+        <div><label>With Copilot (mins)</label><input type="number" id="f-after" min="0" placeholder="5"></div>
+      </div>
+      <div class="hint">Rough is fine. Leave blank if it's an outcome, not a time-save.</div>
+      <label>Outcome / who benefited <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <textarea id="f-note" placeholder="e.g. Front-of-house didn't have to field the booking question."></textarea>
+      <button class="primary" onclick="addEntry()">Save entry</button>
+    </div>
+  </section>
+  <section id="entries" class="view">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <span style="font-size:12px;color:var(--muted);" id="ent-summary"></span>
+      <button class="ghost" onclick="exportData()">Export ⤓</button>
+    </div>
+    <div id="entry-list"></div>
+  </section>
+  <section id="case" class="view">
+    <div class="tip"><b>One page. Problem → what you built → result.</b> Fill these in — it assembles the pitch that lands with senior people.</div>
+    <div class="card">
+      <h2>Build your case study</h2>
+      <div class="cs-field"><label>The problem (before Copilot)</label><textarea id="c-problem" placeholder="Front-of-house fielded repetitive member queries all day."></textarea></div>
+      <div class="cs-field"><label>What you did / built</label><textarea id="c-did" placeholder="Built a Copilot agent grounded on MYO facilities & FAQ docs."></textarea></div>
+      <div class="cs-field"><label>The measurable result</label><textarea id="c-result" placeholder="Handles ~X queries/week, freeing ~Y hours."></textarea></div>
+      <div class="cs-field"><label>How it could scale</label><textarea id="c-scale" placeholder="Same pattern could roll out to other teams."></textarea></div>
+      <button class="primary" onclick="buildCase()">Assemble case study</button>
+    </div>
+    <div id="cs-output"></div>
+  </section>
+</div>
+<div class="footer-note">Saved on this device only · nothing leaves your browser</div>
+<script>
+const KEY='myo_copilot_log_v1';
+const CKEY='myo_copilot_case_v1';
+let entries=[];
+function load(){try{entries=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{entries=[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(entries))}catch{}}
+function loadCase(){try{return JSON.parse(localStorage.getItem(CKEY)||'{}')}catch{return{}}}
+function saveCase(o){try{localStorage.setItem(CKEY,JSON.stringify(o))}catch{}}
+function show(v){document.querySelectorAll('.view').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(v).classList.add('active');event.target.classList.add('active');if(v==='entries')renderEntries();window.scrollTo(0,0);}
+function todayISO(){const d=new Date();return d.toISOString().slice(0,10);}
+function weekStart(){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);d.setHours(0,0,0,0);return d;}
+function addEntry(){const task=document.getElementById('f-task').value.trim();if(!task){document.getElementById('f-task').focus();return;}const before=parseFloat(document.getElementById('f-before').value)||0;const after=parseFloat(document.getElementById('f-after').value)||0;const saved=Math.max(0,before-after);entries.unshift({task,app:document.getElementById('f-app').value,date:document.getElementById('f-date').value||todayISO(),saved,note:document.getElementById('f-note').value.trim()});save();document.getElementById('f-task').value='';document.getElementById('f-before').value='';document.getElementById('f-after').value='';document.getElementById('f-note').value='';updateStats();const b=event.target;const t=b.textContent;b.textContent='✓ Saved';setTimeout(()=>b.textContent=t,1100);}
+function updateStats(){const totalMin=entries.reduce((s,e)=>s+(e.saved||0),0);const ws=weekStart();const wk=entries.filter(e=>new Date(e.date)>=ws).length;document.getElementById('s-count').textContent=entries.length;document.getElementById('s-hours').textContent=(totalMin/60).toFixed(1);document.getElementById('s-week').textContent=wk;}
+function fmtDate(iso){const d=new Date(iso+'T00:00');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
+function renderEntries(){const list=document.getElementById('entry-list');const sum=document.getElementById('ent-summary');if(!entries.length){list.innerHTML='<div class="empty"><b>No entries yet</b>Log your first Copilot win from the Log tab.</div>';sum.textContent='';return;}const totalMin=entries.reduce((s,e)=>s+(e.saved||0),0);sum.textContent=entries.length+' entries · '+(totalMin/60).toFixed(1)+' hrs saved total';list.innerHTML=entries.map((e,i)=>`<div class="entry"><div class="entry-top"><span class="entry-task">${esc(e.task)}</span><span class="entry-date">${fmtDate(e.date)}</span></div><span class="entry-app">${esc(e.app)}</span>${e.saved>0?`<span class="entry-saved"> · ${e.saved} min saved</span>`:''} ${e.note?`<div class="entry-body">${esc(e.note)}</div>`:''}<del onclick="delEntry(${i})">remove</del></div>`).join('');}
+function delEntry(i){entries.splice(i,1);save();renderEntries();updateStats();}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function buildCase(){const o={problem:document.getElementById('c-problem').value.trim(),did:document.getElementById('c-did').value.trim(),result:document.getElementById('c-result').value.trim(),scale:document.getElementById('c-scale').value.trim()};saveCase(o);const totalHrs=(entries.reduce((s,e)=>s+(e.saved||0),0)/60).toFixed(1);const out=document.getElementById('cs-output');out.innerHTML=`<div class="cs-out"><span class="h">The problem</span>${esc(o.problem)||'—'}<span class="h">What I did</span>${esc(o.did)||'—'}<span class="h">The result</span>${esc(o.result)||'—'}${totalHrs>0?`\n\nLogged time saved to date: ${totalHrs} hours across ${entries.length} tracked tasks.`:''}<span class="h">How it scales</span>${esc(o.scale)||'—'}</div>`;out.scrollIntoView({behavior:'smooth'});}
+function exportData(){let txt='COPILOT IMPACT LOG — MYO\n'+'='.repeat(32)+'\n\n';const totalHrs=(entries.reduce((s,e)=>s+(e.saved||0),0)/60).toFixed(1);txt+=entries.length+' entries · '+totalHrs+' hours saved total\n\n';entries.forEach(e=>{txt+=`[${e.date}] ${e.app}\n${e.task}\n`;if(e.saved>0)txt+=`Saved: ${e.saved} min\n`;if(e.note)txt+=`${e.note}\n`;txt+='\n';});const blob=new Blob([txt],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='copilot-impact-log.txt';a.click();}
+function restoreCase(){const o=loadCase();if(o.problem)document.getElementById('c-problem').value=o.problem;if(o.did)document.getElementById('c-did').value=o.did;if(o.result)document.getElementById('c-result').value=o.result;if(o.scale)document.getElementById('c-scale').value=o.scale;}
+load();document.getElementById('f-date').value=todayISO();updateStats();restoreCase();
+</script>
+</body>
+</html>
